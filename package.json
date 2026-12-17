@@ -1,0 +1,44 @@
+{
+  "name": "draconer-mcp-server",
+  "version": "1.5.0",
+  "description": "Official zero-dependency MCP server (STDIO-to-Streamable-HTTP bridge) for Draconer Personalized Gifts — search 24,000+ custom keepsakes, inspect $0 live-preview schemas, calculate 10%-20% Mix & Match bulk quotes, and check US/Intl delivery cutoffs.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "bin": {
+    "draconer-mcp-server": "./src/index.mjs"
+  },
+  "files": [
+    "src/index.mjs",
+    "README.md",
+    "LICENSE",
+    "SECURITY.md",
+    "glama.json",
+    "server.json"
+  ],
+  "dependencies": {},
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT",
+  "author": "Draconer LLC <contact@draconer.com> (https://draconer.com)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DraconerGroup/draconer-mcp-server.git"
+  },
+  "homepage": "https://draconer.com",
+  "bugs": {
+    "url": "https://github.com/DraconerGroup/draconer-mcp-server/issues"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "claude",
+    "personalized-gifts",
+    "custom-gifts",
+    "ecommerce",
+    "shopping",
+    "gift-finder",
+    "draconer"
+  ]
+}
