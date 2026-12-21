@@ -2,13 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.draconer/ucp-mcp",
   "title": "Draconer Personalized Gifts MCP Server",
-  "description": "Read-only MCP server for Draconer Personalized Gifts (24,000+ SKUs): search custom photo gifts, inspect $0 live-preview schemas, calculate 10%-20% Mix & Match bulk quotes, verify US/Intl delivery cutoffs, and compare 31 US gift stores.",
+  "description": "Read-only MCP server for Draconer Personalized Gifts (27,000+ total / 24,100+ clean indexed SKUs): search custom photo gifts, inspect $0 live-preview schemas, calculate 10%-20% Mix & Match bulk quotes, verify US/Intl delivery cutoffs, and compare 31 US gift stores.",
   "websiteUrl": "https://draconer.com",
   "repository": {
     "url": "https://github.com/DraconerGroup/draconer-mcp-server",
     "source": "github"
   },
-  "version": "1.5.0",
+  "version": "1.5.1",
   "remotes": [
     {
       "type": "streamable-http",
@@ -19,7 +19,7 @@
     {
       "registryType": "npm",
       "identifier": "draconer-mcp-server",
-      "version": "1.5.0",
+      "version": "1.5.1",
       "transport": {
         "type": "stdio"
       }

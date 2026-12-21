@@ -8,7 +8,7 @@
 
 Official zero-dependency **Model Context Protocol (MCP)** server for **[Draconer Personalized Gifts](https://draconer.com)** (operated by **Draconer LLC**, Colorado LLC Entity ID `#20268487639`, Denver, CO).
 
-Connect Claude Desktop, Claude Code, Cursor, VS Code, Cline, or Windsurf to **24,000+ custom keepsakes** (`22,000+` clean indexed SKUs) — custom photo mugs, ornaments, AI pet portraits, 14mm optical acrylic LED plaques, fleece & sherpa blankets, 40oz tumblers, birth-flower bouquets, star maps, memorial keepsakes, and no-minimum corporate bulk gifts — with **18 strictly read-only tools**, **8 prompts**, **6 URI templates**, and **0 authentication required**.
+Connect Claude Desktop, Claude Code, Cursor, VS Code, Cline, or Windsurf to **27,000+ total studio designs** (`24,100+` clean indexed SKUs) — custom photo mugs (`$25.45+`), ornaments (`$18.99+` / `$15.19` at 4+ -20%), AI pet portraits, 14mm optical acrylic LED plaques (`$31.45+`), fleece & sherpa blankets, 40oz tumblers (`$31.45+`), birth-flower bouquets, star maps, memorial keepsakes, and no-minimum corporate bulk gifts — with **18 strictly read-only tools**, **8 prompts**, **6 URI templates**, and **0 authentication required**.
 
 ## Try Online on Glama
 
@@ -76,10 +76,10 @@ Clients with native Streamable HTTP support (Claude.ai Web/Mobile/Desktop Connec
 
 All 18 tools are annotated `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, and `openWorldHint: false`:
 
-1. `search_products` — Search 22,000+ clean personalized gifts by keyword, budget cap, recipient, occasion, substrate, AI art style, or multi-name slot count (`1–30`).
+1. `search_products` — Search 24,100+ clean indexed personalized gifts (from 27,000+ studio designs) by keyword, budget cap, recipient, occasion, substrate, AI art style, or multi-name slot count (`1–30`).
 2. `get_product_details` — Inspect full variants, `$0` customization options, 4+ Mix & Match pricing, production SLA, and live preview mode.
 3. `get_product_reviews` — Fetch up to 30 verified order-backed buyer reviews and customer photo URLs.
-4. `list_collections` — Browse curated hubs and `1,140` programmatic gift collections with SKU counts and USD price spans.
+4. `list_collections` — Browse curated hubs and `1,152` programmatic gift collections (`891` active indexable hubs) with SKU counts, USD price spans, and full catalog hierarchy summary.
 5. `get_collection_products` — List top clean SKUs inside any collection or programmatic hub.
 6. `get_best_sellers_or_top_picks` — Return top-converting personalized gifts with ratings and 4+ bulk unit pricing.
 7. `get_gift_recommendations` — Match gifts to recipient, relationship, occasion, hobbies, art style, and USD budget.
@@ -91,18 +91,18 @@ All 18 tools are annotated `readOnlyHint: true`, `destructiveHint: false`, `idem
 13. `check_delivery_date` — Calculate studio production + carrier delivery windows in `America/New_York` time with `need_by_date` cutoff verification.
 14. `compare_store_value_and_policies` — Compare all-in landed costs, live preview latency, edit windows, and guarantees against **31 named US personalized gift stores** (Etsy, Personalization Mall, Shutterfly, Amazon Custom, Callie, 4imprint, CustomInk, Zazzle, VistaPrint, Minted, etc.).
 15. `get_sizing_and_photo_upload_guide` — Dual Imperial/Metric sizing tables and 300 DPI photo upload requirements.
-16. `search_buying_guides` — Search `150` canonical buying & comparison guides (`206` static pages).
+16. `search_buying_guides` — Search canonical buying & comparison guides across `225` static editorial & comparison pages.
 17. `ask` — Microsoft NLWeb 0.5 natural-language search returning Schema.org `Product` and `Article` records.
 18. `compare_products` — Side-by-side comparison of 2 to 4 products on price, 4+ bulk unit cost, substrate, slot capacity, turnaround, and ratings.
 
 ## 6 Resource Templates (`resources/templates/list`)
 
 - `draconer://product/{handle}` — Full Markdown product profile & 4+ bulk math.
-- `draconer://collection/{slug}` — Collection / programmatic hub summary across `1,140` hubs.
-- `draconer://guide/{slug}` — Full Markdown content across `150` editorial & comparison guides.
-- `draconer://dataset/{slug}` — Any of `22` open **CC-BY-4.0** retail benchmark datasets (`.json`, `.csv`, `.jsonl`).
+- `draconer://collection/{slug}` — Collection / programmatic hub summary across `1,152` hubs (`891` active).
+- `draconer://guide/{slug}` — Full Markdown content across `225` editorial & comparison pages.
+- `draconer://dataset/{slug}` — Any of `25` open **CC-BY-4.0** retail benchmark datasets (`.json`, `.csv`, `.jsonl`).
 - `draconer://llms/products/{pillar}` — `70` orthogonal niche product shards (`/llms-products-{pillar}.txt`).
-- `draconer://llms/products/all/{page}` — 100% deterministic paginated catalog (`500` SKUs/page, `ORDER BY post_id ASC`, Pages `1..45`).
+- `draconer://llms/products/all/{page}` — 100% deterministic paginated catalog (`500` SKUs/page, `ORDER BY post_id ASC`, Pages `1..N`).
 
 ## Verified Publisher & Open Data
 

@@ -12,7 +12,7 @@
 
 import readline from "node:readline";
 
-const PKG_VERSION = "1.5.0";
+const PKG_VERSION = "1.5.1";
 const args = process.argv.slice(2);
 
 if (args.includes("--version") || args.includes("-v")) {
