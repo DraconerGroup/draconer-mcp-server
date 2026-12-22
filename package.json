@@ -16,6 +16,10 @@
     "server.json"
   ],
   "dependencies": {},
+  "scripts": {
+    "build": "node --check src/index.mjs",
+    "start": "node src/index.mjs"
+  },
   "engines": {
     "node": ">=18.0.0"
   },
