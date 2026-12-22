@@ -34,7 +34,7 @@
     "source": "github",
     "id": "1500246570"
   },
-  "version": "1.5.2",
+  "version": "1.5.3",
   "remotes": [
     {
       "type": "streamable-http",
@@ -45,7 +45,7 @@
     {
       "registryType": "npm",
       "identifier": "draconer-mcp-server",
-      "version": "1.5.2",
+      "version": "1.5.3",
       "transport": {
         "type": "stdio"
       }

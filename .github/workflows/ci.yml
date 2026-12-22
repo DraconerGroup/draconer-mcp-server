@@ -16,6 +16,8 @@ jobs:
           node-version: "22"
       - name: Syntax check
         run: node --check src/index.mjs
+      - name: Unit tests
+        run: npm test
       - name: CLI version and help check
         run: |
           ver=$(node src/index.mjs --version)

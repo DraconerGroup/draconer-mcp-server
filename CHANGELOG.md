@@ -2,6 +2,14 @@
 
 All notable changes to `draconer-mcp-server` are documented in this file.
 
+## [1.5.3] - 2026-12-22
+### Added
+- Non-root `USER node` Docker runtime with writable `/home/node/.npm` and OCI container labels for Glama Security Grade A.
+- Automated `node:test` test suite (`test/bridge.test.mjs`), GitHub CodeQL workflow (`.github/workflows/codeql.yml`), Dependabot config (`.github/dependabot.yml`), `CONTRIBUTING.md`, `.github/ISSUE_TEMPLATE/bug_report.md`, and `package-lock.json`.
+- `## Configuration` environment-variable reference table in `README.md`.
+### Changed
+- Synced docs and manifests with Draconer's live `v1.5.3` Streamable HTTP MCP server (`18` tools, `12` prompts, `30` resources, `8` URI templates, `completion/complete` autocomplete, and `24,400+` clean indexed SKUs from `27,000+` studio designs).
+
 ## [1.5.2] - 2026-12-22
 ### Changed
 - Hardened STDIO bridge (`src/index.mjs`) for Glama `mcp-proxy` & strict JSON-RPC hosts: added `EPIPE` exit guard, graceful `SIGINT`/`SIGTERM` `AbortController` teardown, zero-stall local fast-ack on `notifications/initialized`, silent `Content-Length:`/`Content-Type:` framing tolerance, and 1x fast retry on transient 5xx/network blips.

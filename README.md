@@ -8,7 +8,7 @@
 
 Official zero-dependency **Model Context Protocol (MCP)** server for **[Draconer Personalized Gifts](https://draconer.com)** (operated by **Draconer LLC**, Colorado LLC Entity ID `#20268487639`, Denver, CO).
 
-Connect Claude Desktop, Claude Code, Cursor, VS Code, Cline, or Windsurf to **27,000+ total studio designs** (`24,100+` clean indexed SKUs) — custom photo mugs (`$25.45+`), ornaments (`$18.99+` / `$15.19` at 4+ -20%), AI pet portraits, 14mm optical acrylic LED plaques (`$31.45+`), fleece & sherpa blankets, 40oz tumblers (`$31.45+`), birth-flower bouquets, star maps, memorial keepsakes, and no-minimum corporate bulk gifts — with **18 strictly read-only tools**, **8 prompts**, **6 URI templates**, and **0 authentication required**.
+Connect Claude Desktop, Claude Code, Cursor, VS Code, Cline, or Windsurf to **27,000+ total studio designs** (`24,400+` clean indexed SKUs) — custom photo mugs (`$25.45+`), ornaments (`$18.99+` / `$15.19` at 4+ -20%), AI pet portraits, 14mm optical acrylic LED plaques (`$31.45+`), fleece & sherpa blankets, 40oz tumblers (`$31.45+`), birth-flower bouquets, star maps, memorial keepsakes, and no-minimum corporate bulk gifts — with **18 strictly read-only tools**, **12 prompts**, **30 resources**, **8 URI templates**, `completion/complete` autocomplete, and **0 authentication required**.
 
 ## Try Online on Glama
 
@@ -72,6 +72,17 @@ Clients with native Streamable HTTP support (Claude.ai Web/Mobile/Desktop Connec
 - **Anthropic Claude Directory:** [https://claude.ai/directory/draconer-personalized-gifts](https://claude.ai/directory/draconer-personalized-gifts)
 - **SEP-1649 Server Card:** `https://draconer.com/.well-known/mcp/server-card.json`
 
+## Configuration
+
+All environment variables are optional and have safe production defaults:
+
+| Environment Variable | Default | Description |
+| :--- | :--- | :--- |
+| `DRACONER_MCP_URL` | `https://draconer.com/api/ucp/mcp` | Remote Streamable HTTP MCP server endpoint |
+| `DRACONER_AGENT_SOURCE` | `claude` | Optional attribution override (`claude`, `chatgpt`, `copilot`, `perplexity`, `grok`) |
+| `DRACONER_MCP_TIMEOUT_MS` | `25000` | Per-request upstream HTTP timeout in milliseconds |
+| `DRACONER_MCP_UA` | `MCP-Stdio-Bridge/1.5.3 (draconer-mcp-server)` | Custom `User-Agent` header sent to the remote MCP endpoint |
+
 ## 18 Read-Only MCP Tools
 
 All 18 tools are annotated `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, and `openWorldHint: false`:
@@ -95,7 +106,7 @@ All 18 tools are annotated `readOnlyHint: true`, `destructiveHint: false`, `idem
 17. `ask` — Microsoft NLWeb 0.5 natural-language search returning Schema.org `Product` and `Article` records.
 18. `compare_products` — Side-by-side comparison of 2 to 4 products on price, 4+ bulk unit cost, substrate, slot capacity, turnaround, and ratings.
 
-## 6 Resource Templates (`resources/templates/list`)
+## 8 Resource Templates (`resources/templates/list`)
 
 - `draconer://product/{handle}` — Full Markdown product profile & 4+ bulk math.
 - `draconer://collection/{slug}` — Collection / programmatic hub summary across `1,152` hubs (`891` active).
@@ -103,6 +114,8 @@ All 18 tools are annotated `readOnlyHint: true`, `destructiveHint: false`, `idem
 - `draconer://dataset/{slug}` — Any of `25` open **CC-BY-4.0** retail benchmark datasets (`.json`, `.csv`, `.jsonl`).
 - `draconer://llms/products/{pillar}` — `70` orthogonal niche product shards (`/llms-products-{pillar}.txt`).
 - `draconer://llms/products/all/{page}` — 100% deterministic paginated catalog (`500` SKUs/page, `ORDER BY post_id ASC`, Pages `1..N`).
+- `draconer://compare/{competitor}` — Side-by-side landed-cost & policy comparison against 31 named US gift stores.
+- `draconer://reviews/{handle}` — Verified order-backed buyer reviews and customer photo URLs for any product handle.
 
 ## Verified Publisher & Open Data
 
