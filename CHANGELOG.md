@@ -2,6 +2,12 @@
 
 All notable changes to `draconer-mcp-server` are documented in this file.
 
+## [1.5.2] - 2026-12-22
+### Changed
+- Hardened STDIO bridge (`src/index.mjs`) for Glama `mcp-proxy` & strict JSON-RPC hosts: added `EPIPE` exit guard, graceful `SIGINT`/`SIGTERM` `AbortController` teardown, zero-stall local fast-ack on `notifications/initialized`, silent `Content-Length:`/`Content-Type:` framing tolerance, and 1x fast retry on transient 5xx/network blips.
+- Switched `Dockerfile` to `node:22-slim` with `CMD ["node", "src/index.mjs"]` for full Glama `mcp-proxy` deployability.
+- Added `"mcpName": "com.draconer/ucp-mcp"` to `package.json` and trimmed `server.json` description to 98 chars (`<= 100` Official MCP Registry `2025-12-11` schema) with light/dark icons & repo ID.
+
 ## [1.5.1] - 2026-12-21
 ### Changed
 - Synced catalog metadata to **27,000+ total studio designs** (`24,100+` clean indexed SKUs), `1,152` programmatic gift hubs (`891` active), `225` editorial/static pages, `25` CC-BY-4.0 open benchmark datasets, `70` product pillar shards, and dynamic `Pages 1..N` full-catalog pagination.

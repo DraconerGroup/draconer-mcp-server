@@ -1,14 +1,40 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.draconer/ucp-mcp",
-  "title": "Draconer Personalized Gifts MCP Server",
-  "description": "Read-only MCP server for Draconer Personalized Gifts (27,000+ total / 24,100+ clean indexed SKUs): search custom photo gifts, inspect $0 live-preview schemas, calculate 10%-20% Mix & Match bulk quotes, verify US/Intl delivery cutoffs, and compare 31 US gift stores.",
+  "title": "Draconer Personalized Gifts & Live Preview MCP",
+  "description": "Read-only catalog (27k+ gifts), <1s live preview, bulk pricing & 25 CC-BY-4.0 datasets (18 tools).",
   "websiteUrl": "https://draconer.com",
+  "icons": [
+    {
+      "src": "https://draconer.com/wp-content/plugins/drv-woo-personalize-bridge/assets/draconer-mcp-icon-light-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ],
+      "theme": "light"
+    },
+    {
+      "src": "https://draconer.com/wp-content/plugins/drv-woo-personalize-bridge/assets/draconer-mcp-icon-dark-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ],
+      "theme": "dark"
+    },
+    {
+      "src": "https://draconer.com/wp-content/themes/draconer-parity/assets/icon-192x192.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "192x192"
+      ]
+    }
+  ],
   "repository": {
     "url": "https://github.com/DraconerGroup/draconer-mcp-server",
-    "source": "github"
+    "source": "github",
+    "id": "1500246570"
   },
-  "version": "1.5.1",
+  "version": "1.5.2",
   "remotes": [
     {
       "type": "streamable-http",
@@ -19,7 +45,7 @@
     {
       "registryType": "npm",
       "identifier": "draconer-mcp-server",
-      "version": "1.5.1",
+      "version": "1.5.2",
       "transport": {
         "type": "stdio"
       }

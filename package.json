@@ -1,6 +1,7 @@
 {
   "name": "draconer-mcp-server",
-  "version": "1.5.1",
+  "mcpName": "com.draconer/ucp-mcp",
+  "version": "1.5.2",
   "description": "Official zero-dependency MCP server (STDIO-to-Streamable-HTTP bridge) for Draconer Personalized Gifts — search 27,000+ studio designs (24,100+ clean indexed SKUs), inspect $0 live-preview schemas, calculate 10%-20% Mix & Match bulk quotes, and check US/Intl delivery cutoffs.",
   "type": "module",
   "main": "./src/index.mjs",

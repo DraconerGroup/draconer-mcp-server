@@ -12,7 +12,7 @@
 
 import readline from "node:readline";
 
-const PKG_VERSION = "1.5.1";
+const PKG_VERSION = "1.5.2";
 const args = process.argv.slice(2);
 
 if (args.includes("--version") || args.includes("-v")) {
@@ -52,8 +52,23 @@ let mcpSessionId = "";
 let negotiatedProtocolVersion = "2025-11-25";
 
 function writeStdoutMessage(obj) {
+  if (process.stdout.destroyed || !process.stdout.writable) return;
   process.stdout.write(`${JSON.stringify(obj)}\n`);
 }
+
+process.stdout.on("error", (err) => {
+  if (err && err.code === "EPIPE") {
+    process.exit(0);
+  }
+});
+
+const activeControllers = new Set();
+const RETRYABLE_HTTP = new Set([502, 503, 504, 522]);
+const LOCAL_FAST_ACK_NOTIFS = new Set([
+  "notifications/initialized",
+  "notifications/cancelled",
+  "notifications/roots/list_changed",
+]);
 
 function logStderr(msg) {
   process.stderr.write(`[draconer-mcp-server] ${msg}\n`);
@@ -118,6 +133,10 @@ function extractJsonRpcPayloads(rawText, contentType) {
 async function forwardJsonRpc(message) {
   const hasId = Object.prototype.hasOwnProperty.call(message, "id") && message.id !== undefined;
 
+  if (!hasId && typeof message.method === "string" && LOCAL_FAST_ACK_NOTIFS.has(message.method)) {
+    return;
+  }
+
   if (message.method === "initialize" && message.params && typeof message.params === "object") {
     if (typeof message.params.protocolVersion === "string") {
       negotiatedProtocolVersion = message.params.protocolVersion;
@@ -138,73 +157,88 @@ async function forwardJsonRpc(message) {
     headers["Mcp-Session-Id"] = mcpSessionId;
   }
 
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  const maxAttempts = hasId ? 2 : 1;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    const controller = new AbortController();
+    activeControllers.add(controller);
+    const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
 
-  try {
-    const response = await fetch(MCP_ENDPOINT, {
-      method: "POST",
-      headers,
-      body: JSON.stringify(message),
-      signal: controller.signal,
-    });
+    try {
+      const response = await fetch(MCP_ENDPOINT, {
+        method: "POST",
+        headers,
+        body: JSON.stringify(message),
+        signal: controller.signal,
+      });
 
-    const returnedSessionId = response.headers.get("mcp-session-id");
-    if (returnedSessionId) {
-      mcpSessionId = returnedSessionId.trim();
-    }
+      const returnedSessionId = response.headers.get("mcp-session-id");
+      if (returnedSessionId) {
+        mcpSessionId = returnedSessionId.trim();
+      }
 
-    const contentType = response.headers.get("content-type") || "";
-    const rawBody = await response.text();
+      const contentType = response.headers.get("content-type") || "";
+      const rawBody = await response.text();
 
-    if (response.status === 202 || response.status === 204 || (!rawBody.trim() && !hasId)) {
+      if (response.status === 202 || response.status === 204 || (!rawBody.trim() && !hasId)) {
+        return;
+      }
+
+      if (!response.ok) {
+        if (attempt < maxAttempts && RETRYABLE_HTTP.has(response.status)) {
+          await new Promise((r) => setTimeout(r, 400));
+          continue;
+        }
+        if (hasId) {
+          writeStdoutMessage({
+            jsonrpc: "2.0",
+            id: message.id,
+            error: {
+              code: -32000,
+              message: `Upstream MCP HTTP ${response.status}: ${rawBody.slice(0, 300)}`,
+            },
+          });
+        } else {
+          logStderr(`Upstream notification HTTP ${response.status}: ${rawBody.slice(0, 200)}`);
+        }
+        return;
+      }
+
+      const payloads = extractJsonRpcPayloads(rawBody, contentType);
+      for (const payload of payloads) {
+        if (
+          payload &&
+          payload.result &&
+          typeof payload.result.protocolVersion === "string"
+        ) {
+          negotiatedProtocolVersion = payload.result.protocolVersion;
+        }
+        writeStdoutMessage(payload);
+      }
       return;
-    }
-
-    if (!response.ok) {
+    } catch (err) {
+      if (attempt < maxAttempts && (!err || err.name !== "AbortError")) {
+        await new Promise((r) => setTimeout(r, 400));
+        continue;
+      }
+      const errMsg = err && err.name === "AbortError"
+        ? `Upstream MCP request timed out after ${REQUEST_TIMEOUT_MS}ms`
+        : `Upstream MCP fetch error: ${err && err.message ? err.message : String(err)}`;
+      logStderr(errMsg);
       if (hasId) {
         writeStdoutMessage({
           jsonrpc: "2.0",
           id: message.id,
           error: {
             code: -32000,
-            message: `Upstream MCP HTTP ${response.status}: ${rawBody.slice(0, 300)}`,
+            message: errMsg,
           },
         });
-      } else {
-        logStderr(`Upstream notification HTTP ${response.status}: ${rawBody.slice(0, 200)}`);
       }
       return;
+    } finally {
+      clearTimeout(timer);
+      activeControllers.delete(controller);
     }
-
-    const payloads = extractJsonRpcPayloads(rawBody, contentType);
-    for (const payload of payloads) {
-      if (
-        payload &&
-        payload.result &&
-        typeof payload.result.protocolVersion === "string"
-      ) {
-        negotiatedProtocolVersion = payload.result.protocolVersion;
-      }
-      writeStdoutMessage(payload);
-    }
-  } catch (err) {
-    const errMsg = err && err.name === "AbortError"
-      ? `Upstream MCP request timed out after ${REQUEST_TIMEOUT_MS}ms`
-      : `Upstream MCP fetch error: ${err && err.message ? err.message : String(err)}`;
-    logStderr(errMsg);
-    if (hasId) {
-      writeStdoutMessage({
-        jsonrpc: "2.0",
-        id: message.id,
-        error: {
-          code: -32000,
-          message: errMsg,
-        },
-      });
-    }
-  } finally {
-    clearTimeout(timer);
   }
 }
 
@@ -217,8 +251,9 @@ const rl = readline.createInterface({
 });
 
 rl.on("line", (line) => {
-  const trimmed = line.trim();
+  const trimmed = line.replace(/^\uFEFF/, "").trim();
   if (!trimmed) return;
+  if (/^content-(?:length|type)\s*:/i.test(trimmed)) return;
 
   let parsed;
   try {
@@ -242,15 +277,19 @@ rl.on("line", (line) => {
   }
 });
 
+function shutdownGracefully() {
+  for (const ctrl of activeControllers) {
+    try { ctrl.abort(); } catch (_) {}
+  }
+  activeControllers.clear();
+  rl.close();
+}
+
 rl.on("close", () => {
   chain.finally(() => {
     process.exitCode = 0;
   });
 });
 
-process.on("SIGINT", () => {
-  rl.close();
-});
-process.on("SIGTERM", () => {
-  rl.close();
-});
+process.on("SIGINT", shutdownGracefully);
+process.on("SIGTERM", shutdownGracefully);
