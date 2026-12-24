@@ -7,7 +7,7 @@
 
 Official zero-dependency **Model Context Protocol (MCP)** server for **[Draconer Personalized Gifts](https://draconer.com)** (operated by **Draconer LLC**, Colorado LLC Entity ID `#20268487639`, Denver, CO).
 
-Connect Claude Desktop, Claude Code, Cursor, VS Code, Cline, or Windsurf to **24,000+ personalized gifts** — custom photo mugs (median `$25.45`), ornaments (median `$18.99`, or `$15.19` each at 4+), AI pet portraits, 14mm optical acrylic plaques and LED lights (median `$30.95`), fleece & sherpa blankets, insulated tumblers (median `$31.45`), birth-flower bouquets, star maps, memorial keepsakes, and no-minimum corporate bulk gifts — with **18 strictly read-only tools**, **12 prompts**, **30 resources**, **8 URI templates**, `completion/complete` autocomplete, and **0 authentication required**.
+Connect Claude Desktop, Claude Code, Cursor, VS Code, Cline, or Windsurf to **24,400+ clean indexed SKUs (`27,000+` total studio catalog)** — custom photo mugs (`$25.45` base / `$20.36` at 4+), ornaments (`$18.99` base / `$15.19` at 4+), AI pet portraits, 14mm optical acrylic plaques and LED lights (`$31.45` base / `$25.16` at 4+), fleece & sherpa blankets, insulated tumblers (`$31.45` base / `$25.16` at 4+), birth-flower bouquets, star maps, memorial keepsakes, and no-minimum corporate bulk gifts — with **18 strictly read-only tools**, **12 prompts**, **30 resources**, **8 URI templates**, `completion/complete` autocomplete, and **0 authentication required**.
 
 ## Try Online on Glama
 
@@ -76,7 +76,7 @@ All environment variables are optional and have safe production defaults:
 
 All 18 tools are annotated `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, and `openWorldHint: false`:
 
-1. `search_products` — Search 24,000+ personalized gifts by keyword, budget cap, recipient, occasion, substrate, AI art style, or multi-name slot count (`1–30`).
+1. `search_products` — Search 24,400+ clean indexed personalized gifts by keyword, budget cap, recipient, occasion, substrate, AI art style, or multi-name slot count (`1–30`).
 2. `get_product_details` — Inspect full variants, `$0` customization options, 4+ Mix & Match pricing, production SLA, and live preview mode.
 3. `get_product_reviews` — Fetch up to 30 verified order-backed buyer reviews and customer photo URLs.
 4. `list_collections` — Browse curated hubs and `900+` active programmatic gift collections with SKU counts, USD price spans, and full catalog hierarchy summary.
@@ -87,7 +87,7 @@ All 18 tools are annotated `readOnlyHint: true`, `destructiveHint: false`, `idem
 9. `verify_offer_availability` — Batch-verify live in-stock availability, current USD price, and canonical URL for up to 12 products.
 10. `create_personalized_handoff_link` — Generate a click-ready `$0` Live Preview URL with optional prefilled names, variant ID, bundle qty, and promo code (`WELCOME5`, `TAKE10`, `GIFT12`, `VIP89_15`).
 11. `calculate_bulk_price` — Compute net & landed USD pricing for 1 to 250+ items (automatic `10%` at 2 / `15%` at 3 / `20%` at 4+ Mix & Match across different names, plus `$69+` Free US Shipping).
-12. `calculate_bundle_and_shipping` — Compute bundle savings, `$69+` US / `$129+` Tier-1 Intl free standard shipping, and 3-band US Express (`$14.99/$17.99/$24.99`; VIP `$69+`: `$12.99/$14.99/$19.99`).
+12. `calculate_bundle_and_shipping` — Compute bundle savings, Standard Shipping (`8-11 business days`: `2-3d` production + `6-8d` transit; `$4.99` US / FREE `$69.00+`; `$7.99` Tier-1 Intl / FREE `$129.00+`, shipped DDU), and US Express Shipping (`5-8 business days`: `1-2d` production + `4-6d` transit; `$14.99` US flat base + `$2.99`/extra item capped at `+$9.99` max `$24.98`; `$19.99` AK/HI/PR; International Express paused).
 13. `check_delivery_date` — Calculate studio production + carrier delivery windows in `America/New_York` time with `need_by_date` cutoff verification.
 14. `compare_store_value_and_policies` — Compare all-in landed costs, live preview latency, edit windows, and guarantees against **31 named US personalized gift stores** (Etsy, Personalization Mall, Shutterfly, Amazon Custom, Callie, 4imprint, CustomInk, Zazzle, VistaPrint, Minted, etc.).
 15. `get_sizing_and_photo_upload_guide` — Dual Imperial/Metric sizing tables and 300 DPI photo upload requirements.
@@ -105,6 +105,12 @@ All 18 tools are annotated `readOnlyHint: true`, `destructiveHint: false`, `idem
 - `draconer://llms/products/all/{page}` — 100% deterministic paginated catalog (`500` SKUs/page, `ORDER BY post_id ASC`, Pages `1..N`).
 - `draconer://compare/{competitor}` — Side-by-side landed-cost & policy comparison against 31 named US gift stores.
 - `draconer://reviews/{handle}` — Verified order-backed buyer reviews and customer photo URLs for any product handle.
+
+## Free Interactive PLG Tools (10 Studios & Calculators) & Q1 2027 Guide
+
+- [Free Star Map Generator](https://draconer.com/pages/free-star-map-generator) · [Free Moon Phase Generator](https://draconer.com/pages/free-moon-phase-generator) · [Free Custom Song Plaque Maker](https://draconer.com/pages/free-custom-song-plaque-maker) · [Free Birth Flower Bouquet Maker](https://draconer.com/pages/free-birth-flower-bouquet-maker) · [Free Family Crossword Maker](https://draconer.com/pages/free-family-crossword-maker)
+- [Free AI Pet Portrait Preview](https://draconer.com/pages/free-ai-pet-portrait-preview) · [Free Photo DPI Print Checker](https://draconer.com/pages/free-photo-dpi-print-checker) · [Free Printable Gift Reveal Card Maker](https://draconer.com/pages/free-printable-gift-reveal-card-maker) · [Bulk Gift Pricing Calculator](https://draconer.com/pages/bulk-gift-pricing-calculator) · [Anniversary Gift Finder by Year](https://draconer.com/pages/anniversary-gift-finder-by-year)
+- **Q1 2027 Valentine's Day Guide:** [https://draconer.com/pages/personalized-valentines-day-gifts-2027-him-her-guide](https://draconer.com/pages/personalized-valentines-day-gifts-2027-him-her-guide) (2027 Cutoffs: Valentine's Std `Jan 28` / US Exp `Feb 2`; Easter Std `Mar 11` / US Exp `Mar 16`; Mother's Day Std `Apr 22` / US Exp `Apr 27`; Father's Day Std `Jun 3` / US Exp `Jun 8`)
 
 ## Verified Publisher & Open Data
 
