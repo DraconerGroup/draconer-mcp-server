@@ -6,7 +6,7 @@ labels: bug
 ---
 
 ## Environment
-- `draconer-mcp-server` version (`npx -y draconer-mcp-server --version`):
+- `draconer-mcp-server` version (`npx -y github:DraconerGroup/draconer-mcp-server --version`):
 - Node.js version (`node -v`):
 - MCP Client (Claude Desktop, Claude Code, Cursor, VS Code, Glama, etc.):
 

@@ -2,6 +2,11 @@
 
 All notable changes to `draconer-mcp-server` are documented in this file.
 
+## [Unreleased]
+### Fixed
+- Install steps now use this repository or the direct HTTP endpoint. The bridge is not published on npm.
+- Catalog count is 24,000+ personalized gifts everywhere outside this changelog.
+
 ## [1.5.3] - 2026-12-22
 ### Added
 - Non-root `USER node` Docker runtime with writable `/home/node/.npm` and OCI container labels for Glama Security Grade A.

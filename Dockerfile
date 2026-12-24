@@ -1,7 +1,7 @@
 FROM node:22-slim
 
 LABEL org.opencontainers.image.source="https://github.com/DraconerGroup/draconer-mcp-server" \
-      org.opencontainers.image.description="Official zero-dependency MCP STDIO-to-Streamable-HTTP bridge for Draconer Personalized Gifts (27,000+ designs, 18 read-only tools)." \
+      org.opencontainers.image.description="Official zero-dependency MCP STDIO-to-Streamable-HTTP bridge for Draconer Personalized Gifts (24,000+ gifts, 18 read-only tools)." \
       org.opencontainers.image.licenses="MIT"
 
 WORKDIR /app

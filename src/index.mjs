@@ -27,7 +27,7 @@ if (args.includes("--help") || args.includes("-h")) {
       "Official zero-dependency MCP STDIO-to-Streamable-HTTP bridge for Draconer Personalized Gifts.",
       "",
       "Usage:",
-      "  npx -y draconer-mcp-server",
+      "  npx -y github:DraconerGroup/draconer-mcp-server",
       "",
       "Environment Variables:",
       "  DRACONER_MCP_URL         Remote MCP endpoint (default: https://draconer.com/api/ucp/mcp)",
