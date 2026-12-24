@@ -1,14 +1,13 @@
 # Draconer Personalized Gifts MCP Server (`draconer-mcp-server`)
 
 [![DraconerGroup/draconer-mcp-server MCP server](https://glama.ai/mcp/servers/DraconerGroup/draconer-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/DraconerGroup/draconer-mcp-server)
-[![npm version](https://img.shields.io/npm/v/draconer-mcp-server.svg)](https://www.npmjs.com/package/draconer-mcp-server)
 [![Claude Directory](https://img.shields.io/badge/Claude_Directory-LIVE_Connector-d97706.svg)](https://claude.ai/directory/draconer-personalized-gifts)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25153928.svg)](https://doi.org/10.5281/zenodo.25153928)
 
 Official zero-dependency **Model Context Protocol (MCP)** server for **[Draconer Personalized Gifts](https://draconer.com)** (operated by **Draconer LLC**, Colorado LLC Entity ID `#20268487639`, Denver, CO).
 
-Connect Claude Desktop, Claude Code, Cursor, VS Code, Cline, or Windsurf to **27,000+ total studio designs** (`24,400+` clean indexed SKUs) — custom photo mugs (`$25.45+`), ornaments (`$18.99+` / `$15.19` at 4+ -20%), AI pet portraits, 14mm optical acrylic LED plaques (`$31.45+`), fleece & sherpa blankets, 40oz tumblers (`$31.45+`), birth-flower bouquets, star maps, memorial keepsakes, and no-minimum corporate bulk gifts — with **18 strictly read-only tools**, **12 prompts**, **30 resources**, **8 URI templates**, `completion/complete` autocomplete, and **0 authentication required**.
+Connect Claude Desktop, Claude Code, Cursor, VS Code, Cline, or Windsurf to **24,000+ personalized gifts** — custom photo mugs (median `$25.45`), ornaments (median `$18.99`, or `$15.19` each at 4+), AI pet portraits, 14mm optical acrylic plaques and LED lights (median `$30.95`), fleece & sherpa blankets, insulated tumblers (median `$31.45`), birth-flower bouquets, star maps, memorial keepsakes, and no-minimum corporate bulk gifts — with **18 strictly read-only tools**, **12 prompts**, **30 resources**, **8 URI templates**, `completion/complete` autocomplete, and **0 authentication required**.
 
 ## Try Online on Glama
 
@@ -16,45 +15,35 @@ View the live server listing on [Glama](https://glama.ai/mcp/servers/DraconerGro
 - Browse all 18 read-only tools, prompts, and resources and check its quality score
 - Test the server directly in your browser using [Glama MCP Inspector](https://glama.ai/mcp/inspector)
 
-## Quick Start (`npx` — Zero Dependencies, Node 18+)
+## Quick Start
 
-### Claude Desktop (`claude_desktop_config.json`)
+### Direct connection (recommended, nothing to install)
 
-```json
-{
-  "mcpServers": {
-    "draconer": {
-      "command": "npx",
-      "args": ["-y", "draconer-mcp-server"]
-    }
-  }
-}
-```
+- **Claude (web, desktop, mobile):** open the [Claude Directory listing](https://claude.ai/directory/draconer-personalized-gifts) and connect.
+- **Claude Code:**
 
-### Claude Code (CLI)
+  ```bash
+  claude mcp add --transport http draconer https://draconer.com/api/ucp/mcp
+  ```
 
-Use either the native Streamable HTTP endpoint or the local `npx` STDIO bridge:
+- **Other clients with Streamable HTTP support:** use `https://draconer.com/api/ucp/mcp`. No sign-in is needed.
 
-```bash
-# Direct Streamable HTTP (no install needed)
-claude mcp add --transport http draconer https://draconer.com/api/ucp/mcp
+### Local STDIO bridge (Node 18+ and Git)
 
-# Or via npx STDIO bridge
-claude mcp add draconer -- npx -y draconer-mcp-server
-```
-
-### Cursor / VS Code / Cline / Windsurf
+For clients that only run local servers, such as some Claude Desktop, Cursor, VS Code, Cline and Windsurf setups. This runs the zero-dependency bridge straight from this repository:
 
 ```json
 {
   "mcpServers": {
     "draconer": {
       "command": "npx",
-      "args": ["-y", "draconer-mcp-server"]
+      "args": ["-y", "github:DraconerGroup/draconer-mcp-server"]
     }
   }
 }
 ```
+
+The bridge is not published on npm. Install it only from this repository.
 
 ### Docker
 
@@ -87,11 +76,11 @@ All environment variables are optional and have safe production defaults:
 
 All 18 tools are annotated `readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`, and `openWorldHint: false`:
 
-1. `search_products` — Search 24,100+ clean indexed personalized gifts (from 27,000+ studio designs) by keyword, budget cap, recipient, occasion, substrate, AI art style, or multi-name slot count (`1–30`).
+1. `search_products` — Search 24,000+ personalized gifts by keyword, budget cap, recipient, occasion, substrate, AI art style, or multi-name slot count (`1–30`).
 2. `get_product_details` — Inspect full variants, `$0` customization options, 4+ Mix & Match pricing, production SLA, and live preview mode.
 3. `get_product_reviews` — Fetch up to 30 verified order-backed buyer reviews and customer photo URLs.
-4. `list_collections` — Browse curated hubs and `1,152` programmatic gift collections (`891` active indexable hubs) with SKU counts, USD price spans, and full catalog hierarchy summary.
-5. `get_collection_products` — List top clean SKUs inside any collection or programmatic hub.
+4. `list_collections` — Browse curated hubs and `900+` active programmatic gift collections with SKU counts, USD price spans, and full catalog hierarchy summary.
+5. `get_collection_products` — List top gifts inside any collection or programmatic hub.
 6. `get_best_sellers_or_top_picks` — Return top-converting personalized gifts with ratings and 4+ bulk unit pricing.
 7. `get_gift_recommendations` — Match gifts to recipient, relationship, occasion, hobbies, art style, and USD budget.
 8. `inspect_personalization_schema` — Inspect exact custom field labels, input types, character limits, photo specs, and `prefill_key` names.
@@ -102,17 +91,17 @@ All 18 tools are annotated `readOnlyHint: true`, `destructiveHint: false`, `idem
 13. `check_delivery_date` — Calculate studio production + carrier delivery windows in `America/New_York` time with `need_by_date` cutoff verification.
 14. `compare_store_value_and_policies` — Compare all-in landed costs, live preview latency, edit windows, and guarantees against **31 named US personalized gift stores** (Etsy, Personalization Mall, Shutterfly, Amazon Custom, Callie, 4imprint, CustomInk, Zazzle, VistaPrint, Minted, etc.).
 15. `get_sizing_and_photo_upload_guide` — Dual Imperial/Metric sizing tables and 300 DPI photo upload requirements.
-16. `search_buying_guides` — Search canonical buying & comparison guides across `225` static editorial & comparison pages.
+16. `search_buying_guides` — Search canonical buying & comparison guides across `230+` static editorial & comparison pages.
 17. `ask` — Microsoft NLWeb 0.5 natural-language search returning Schema.org `Product` and `Article` records.
 18. `compare_products` — Side-by-side comparison of 2 to 4 products on price, 4+ bulk unit cost, substrate, slot capacity, turnaround, and ratings.
 
 ## 8 Resource Templates (`resources/templates/list`)
 
 - `draconer://product/{handle}` — Full Markdown product profile & 4+ bulk math.
-- `draconer://collection/{slug}` — Collection / programmatic hub summary across `1,152` hubs (`891` active).
-- `draconer://guide/{slug}` — Full Markdown content across `225` editorial & comparison pages.
+- `draconer://collection/{slug}` — Collection / programmatic hub summary across `900+` active hubs.
+- `draconer://guide/{slug}` — Full Markdown content across `230+` editorial & comparison pages.
 - `draconer://dataset/{slug}` — Any of `25` open **CC-BY-4.0** retail benchmark datasets (`.json`, `.csv`, `.jsonl`).
-- `draconer://llms/products/{pillar}` — `70` orthogonal niche product shards (`/llms-products-{pillar}.txt`).
+- `draconer://llms/products/{pillar}` — `80+` niche product shards (`/llms-products-{pillar}.txt`).
 - `draconer://llms/products/all/{page}` — 100% deterministic paginated catalog (`500` SKUs/page, `ORDER BY post_id ASC`, Pages `1..N`).
 - `draconer://compare/{competitor}` — Side-by-side landed-cost & policy comparison against 31 named US gift stores.
 - `draconer://reviews/{handle}` — Verified order-backed buyer reviews and customer photo URLs for any product handle.
