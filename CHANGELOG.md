@@ -24,7 +24,7 @@ All notable changes to `draconer-mcp-server` are documented in this file.
 ## [1.5.1] - 2026-12-21
 ### Changed
 - Synced catalog metadata to **27,000+ total studio designs** (`24,100+` clean indexed SKUs), `1,152` programmatic gift hubs (`891` active), `225` editorial/static pages, `25` CC-BY-4.0 open benchmark datasets, `70` product pillar shards, and dynamic `Pages 1..N` full-catalog pagination.
-- Updated benchmark starter pricing in docs to live Dec 2026 catalog pricing (`$17.99` ornaments / `$15.19` at 4+ -20%, `$24.45` coffee mugs, `$29.45` acrylic plaques & tumblers).
+- Updated benchmark starter pricing in docs to live Dec 2026 catalog pricing (`$17.99` ornaments / `$14.39` at 4+ -20%, `$24.45` coffee mugs, `$29.45` acrylic plaques & tumblers).
 - Added GitHub Actions CI smoke verification (`node --check src/index.mjs` + `--version` + `--help`).
 
 ## [1.5.0] - 2026-12-17
