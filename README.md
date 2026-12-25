@@ -7,7 +7,7 @@
 
 Official zero-dependency **Model Context Protocol (MCP)** server for **[Draconer Personalized Gifts](https://draconer.com)** (operated by **Draconer LLC**, Colorado LLC Entity ID `#20268487639`, Denver, CO).
 
-Connect Claude Desktop, Claude Code, Cursor, VS Code, Cline, or Windsurf to **24,400+ clean indexed SKUs (`27,000+` total studio catalog)** — custom photo mugs (`$25.45` base / `$20.36` at 4+), ornaments (`$18.99` base / `$15.19` at 4+), AI pet portraits, 14mm optical acrylic plaques and LED lights (`$31.45` base / `$25.16` at 4+), fleece & sherpa blankets, insulated tumblers (`$31.45` base / `$25.16` at 4+), birth-flower bouquets, star maps, memorial keepsakes, and no-minimum corporate bulk gifts — with **18 strictly read-only tools**, **12 prompts**, **30 resources**, **8 URI templates**, `completion/complete` autocomplete, and **0 authentication required**.
+Connect Claude Desktop, Claude Code, Cursor, VS Code, Cline, or Windsurf to **24,400+ clean indexed SKUs (`27,000+` total studio catalog)** — custom photo mugs (`$24.45` base / `$20.36` at 4+), ornaments (`$17.99` base / `$15.19` at 4+), AI pet portraits, 14mm optical acrylic plaques and LED lights (`$29.45` base / `$25.16` at 4+), fleece & sherpa blankets, insulated tumblers (`$29.45` base / `$25.16` at 4+), birth-flower bouquets, star maps, memorial keepsakes, and no-minimum corporate bulk gifts — with **18 strictly read-only tools**, **12 prompts**, **30 resources**, **8 URI templates**, `completion/complete` autocomplete, and **0 authentication required**.
 
 ## Try Online on Glama
 
